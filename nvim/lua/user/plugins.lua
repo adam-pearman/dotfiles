@@ -16,14 +16,8 @@ require("lazy").setup({
   -- Color scheme
   { import = 'user.plugins.tokyonight' },
 
-  -- Commenting support.
-  { import = 'user.plugins.vim-commentary' },
-
   -- Add, change, and delete surrounding text.
   { 'tpope/vim-surround' },
-
-  -- Useful commands like :Rename and :SudoWrite.
-  { 'tpope/vim-eunuch' },
 
   -- Pairs of handy bracket mappings, like [b and ]b.
   { 'tpope/vim-unimpaired' },
@@ -33,12 +27,6 @@ require("lazy").setup({
 
   -- Allow plugins to enable repeating of commands.
   { 'tpope/vim-repeat' },
-
-  -- Navigate seamlessly between Vim windows and Tmux panes.
-  { 'christoomey/vim-tmux-navigator' },
-
-  -- Jump to the last location when opening a file.
-  { 'farmergreg/vim-lastplace' },
 
   -- Enable * searching with visually selected text.
   { 'nelstrom/vim-visual-star-search' },
@@ -55,14 +43,8 @@ require("lazy").setup({
   -- Automatically add closing brackets, quotes, etc.
   { 'windwp/nvim-autopairs', config = true },
 
-  -- Add smooth scrolling to avoid jarring jumps
-  { 'karb94/neoscroll.nvim', config = true },
-
   -- All closing buffers without closing the split window.
   { import = 'user.plugins.bufdelete' },
-
-  -- Split arrays and methods onto multiple lines, or join them back up.
-  { import = 'user.plugins.splitjoin' },
 
   -- Automatically fix indentation when pasting code.
   { import = 'user.plugins.vim-pasta' },
@@ -76,9 +58,6 @@ require("lazy").setup({
   -- A Status line.
   { import = 'user.plugins.lualine' },
 
-  -- Display indentation lines.
-  { import = 'user.plugins.indent-blankline' },
-
   -- Add a dashboard.
   { import = 'user.plugins.dashboard-nvim' },
 
@@ -90,6 +69,9 @@ require("lazy").setup({
 
   -- Improved syntax highlighting
   { import = 'user.plugins.treesitter' },
+
+  -- Auto close and rename HTML/JSX/Vue/Blade tags
+  { 'windwp/nvim-ts-autotag', config = true },
 
   -- Language Server Protocol.
   { import = 'user.plugins.lspconfig' },
@@ -107,7 +89,7 @@ require("lazy").setup({
   { import = 'user.plugins.vim-test' },
 
   -- Github Copilot
-  { import = 'user.plugins.copilot'},
+  -- { import = 'user.plugins.copilot'},
 
   -- Colorize Hex Codes
   { import = 'user.plugins.colorizer' },
@@ -116,20 +98,26 @@ require("lazy").setup({
   { 'tpope/vim-abolish' },
 
   -- Better Code Folding
-  { 'kevinhwang91/nvim-ufo', dependencies = 'kevinhwang91/promise-async' },
-
-  -- Markdown Preview
-  { import = 'user.plugins.peek' },
+  { import = 'user.plugins.ufo' },
 
   -- Allow tree to action lsp file operations
   { 'antosha417/nvim-lsp-file-operations', dependencies = { "nvim-lua/plenary.nvim", "kyazdani42/nvim-tree.lua"}, config = true },
 
   -- Code Actions
-  { 'weilbith/nvim-code-action-menu', cmd = 'CodeActionMenu' },
+  { 'stevearc/dressing.nvim' },
 
   -- Vim Blade
   { 'jwalton512/vim-blade' },
 
   -- Vim to Tmux
   { 'preservim/vimux' },
+
+  -- Auto Format Code
+  { import = 'user.plugins.conform' },
+
+  -- Swagger Preview
+  { import = 'user.plugins.swagger-preview' },
+
+  -- HTTP Server
+  { import = 'user.plugins.rest' },
 })

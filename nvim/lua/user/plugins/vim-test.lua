@@ -13,7 +13,8 @@ return {
   config = function()
     vim.cmd([[
       let g:test#strategy = 'vimux'
-      let test#php#pest#executable = 'sa test --env=testing'
+      let test#php#pest#executable = 'a test'
+      let test#javascript#playwright#executable = 'npx playwright test'
     ]])
   end
 }

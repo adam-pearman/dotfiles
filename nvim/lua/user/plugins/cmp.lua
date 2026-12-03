@@ -15,7 +15,9 @@ return {
     local luasnip = require('luasnip')
     local lspkind = require('lspkind')
 
-    require('luasnip/loaders/from_snipmate').lazy_load()
+    require('luasnip/loaders/from_lua').lazy_load({
+      paths = { vim.fn.expand('~/.config/nvim/snippets') },
+    })
 
     local has_words_before = function()
       local line, col = unpack(vim.api.nvim_win_get_cursor(0))
@@ -34,6 +36,20 @@ return {
 
     local function ltrim(s)
       return s:match'^%s*(.*)'
+    end
+
+    local function locally_jumpable(dir)
+      local node = luasnip.session.current_nodes[vim.api.nvim_get_current_buf()]
+      if not node then
+        return false
+      end
+
+      local snip_begin, snip_end = node.parent.snippet.mark:pos_begin_end()
+      local pos = vim.api.nvim_win_get_cursor(0)
+      pos[1] = pos[1] - 1
+
+      local inside = pos[1] >= snip_begin[1] and pos[1] <= snip_end[1]
+      return inside and luasnip.jumpable(dir)
     end
 
     cmp.setup({
@@ -82,11 +98,10 @@ return {
       },
       mapping = {
         ["<Tab>"] = cmp.mapping(function(fallback)
-          -- print('tab...')
-          if cmp.visible() then
+          if locally_jumpable(1) then
+            luasnip.jump(1)
+          elseif cmp.visible() then
             cmp.select_next_item()
-          elseif luasnip.expand_or_jumpable() then
-            luasnip.expand_or_jump()
           elseif has_words_before() then
             cmp.complete()
           else
@@ -96,7 +111,7 @@ return {
         ["<S-Tab>"] = cmp.mapping(function(fallback)
           if cmp.visible() then
             cmp.select_prev_item()
-          elseif luasnip.jumpable(-1) then
+          elseif locally_jumpable(-1) then
             luasnip.jump(-1)
           else
             fallback()

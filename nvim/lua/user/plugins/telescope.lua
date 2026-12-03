@@ -13,6 +13,7 @@ return {
     { '<leader>g', function() require('telescope').extensions.live_grep_args.live_grep_args() end },
     { '<leader>h', function() require('telescope.builtin').oldfiles() end },
     { '<leader>s', function() require('telescope.builtin').lsp_document_symbols() end },
+    { 'gd', function() require('telescope.builtin').lsp_definitions() end },
   },
   config = function ()
     local actions = require('telescope.actions')
@@ -39,16 +40,6 @@ return {
         },
         file_ignore_patterns = { '.git/' },
       },
-      -- extensions = {
-      --   live_grep_args = {
-      --     mappings = {
-      --       i = {
-      --         ["<C-k>"] = require("telescope-live-grep-args.actions").quote_prompt(),
-      --         ["<C-i>"] = require("telescope-live-grep-args.actions").quote_prompt({ postfix = " --iglob " }),
-      --       },
-      --     },
-      --   },
-      -- },
       pickers = {
         find_files = {
           hidden = true,

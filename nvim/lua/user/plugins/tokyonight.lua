@@ -3,6 +3,7 @@ return {
   lazy = false,
   priority = 1000,
   opts = {
+    transparent = true,
     style="night",
     on_highlights = function(hl, c)
       local prompt = "#222533"
@@ -30,18 +31,18 @@ return {
         fg = prompt,
       }
       hl.TelescopePromptTitle = {
-        bg = c.bg,
-        fg = c.fg_dark,
-        -- bg = prompt,
-        -- fg = '#ffffff',
+        -- bg = c.bg_dark,
+        -- fg = c.fg_dark,
+        bg = prompt,
+        fg = '#ffffff',
       }
       hl.TelescopePreviewTitle = {
         bg = c.bg_dark,
-        fg = c.bg_dark,
+        fg = c.fg_dark,
       }
       hl.TelescopeResultsTitle = {
         bg = c.bg_dark,
-        fg = c.bg_dark,
+        fg = c.fg_dark,
       }
 
       -- Lualine

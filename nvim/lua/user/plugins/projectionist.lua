@@ -5,8 +5,8 @@ return {
     vim.g.projectionist_heuristics = {
       artisan = {
         ['*'] = {
-          start = 'php artisan serve',
-          console = 'php artisan tinker',
+          start = 'bash vendor/bin/sail artisan serve',
+          console = 'bash vendor/bin/sail artisan tinker',
         },
         ['app/*.php'] = {
           type = 'source',

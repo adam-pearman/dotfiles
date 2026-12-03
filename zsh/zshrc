@@ -10,6 +10,11 @@ plugins=(
 )
 
 source $ZSH/oh-my-zsh.sh
+source $ZSH/custom/env.zsh
+source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 #--------------------------------------------------------------------------
 # Configuration
@@ -37,9 +42,9 @@ alias .2='cd ../..'
 alias .3='cd ../../..'
 alias ll='ls -lhS' #human-readable sorted
 alias repos='~/repos'
-alias vim='nvim'
 alias pstorm='phpstorm'
 alias python='python3'
+alias air='~/go/bin/air'
 
 #Laravel
 alias a='php artisan'
@@ -77,6 +82,55 @@ alias ghpb="gh pr create -a @me -l bug"
 alias ghib="gh issue create -a @me -l bug"
 alias ghco="gh pr checkout"
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# pnpm
+export PNPM_HOME="/Users/adampearman/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+
+# android
+export ANDROID_HOME="/Users/adampearman/Library/Android/sdk"
+export PATH="$PATH:$ANDROID_HOME/emulator"
+export PATH="$PATH:$ANDROID_HOME/platform-tools"
+
+# bun completions
+[ -s "/Users/adampearman/.bun/_bun" ] && source "/Users/adampearman/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+
+# go
+export GOPATH="$HOME/go"
+export PATH=$PATH:$GOPATH/bin
+
+# java
+export JAVA_HOME="/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home"
+
+# Herd injected PHP 8.3 configuration.
+export HERD_PHP_83_INI_SCAN_DIR="/Users/adampearman/Library/Application Support/Herd/config/php/83/"
+
+# Herd injected PHP binary.
+export PATH="/Users/adampearman/Library/Application Support/Herd/bin/":$PATH
+
+# Herd injected PHP 8.2 configuration.
+export HERD_PHP_82_INI_SCAN_DIR="/Users/adampearman/Library/Application Support/Herd/config/php/82/"
+
+# Herd injected PHP 8.4 configuration.
+export HERD_PHP_84_INI_SCAN_DIR="/Users/adampearman/Library/Application Support/Herd/config/php/84/"
+
+
+# Herd injected PHP 8.5 configuration.
+export HERD_PHP_85_INI_SCAN_DIR="/Users/adampearman/Library/Application Support/Herd/config/php/85/"
+
+
+# Herd injected PHP 8.1 configuration.
+export HERD_PHP_81_INI_SCAN_DIR="/Users/adampearman/Library/Application Support/Herd/config/php/81/"
+
+# fnm
+eval "$(fnm env --use-on-cd --corepack-enabled)"
+
+# espup (ESP32 Rust toolchain)
+[ -f ~/export-esp.sh ] && source ~/export-esp.sh

@@ -9,7 +9,7 @@ return {
       ignore = false,
     },
     view = {
-      adaptive_size = true,
+      width = 40,
     },
     renderer = {
       highlight_opened_files = 'name',
@@ -25,9 +25,6 @@ return {
             ignored = "󱙄",
           },
         },
-      },
-      indent_markers = {
-        enable = true,
       },
     },
     filters = {
